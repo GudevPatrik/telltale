@@ -1,0 +1,16 @@
+# Training configuration for CueFusionNet
+seed: 1337
+folds: 5                 # subject-grouped StratifiedGroupKFold
+epochs: 80
+patience: 12             # early stopping on val AUC
+batch_size: 32
+lr: 3.0e-4
+weight_decay: 0.05
+
+model:
+  hidden: 128
+  heads: 4
+  layers: 2
+  dropout: 0.2
+  modality_dropout: 0.25  # simulates glasses losing the face / mic
+  max_windows: 64
