@@ -1,0 +1,37 @@
+# Training corpora. Public sets must be requested from their owners under
+# their own licences — TELLTALE never redistributes them.
+public:
+  - name: real_life_trial
+    ref: "Pérez-Rosas et al., ICMI 2015 — 121 courtroom clips"
+    modalities: [video, audio, transcript]
+    stakes: high
+    use: pretrain + LODO test
+  - name: bag_of_lies
+    ref: "Gupta et al., CVPRW 2019 — 325 recordings, 35 subjects, incl. EEG + gaze"
+    modalities: [video, audio, gaze, eeg]
+    stakes: low
+    use: pretrain
+  - name: box_of_lies
+    ref: "Soldner et al., NAACL 2019 — game-show dialogue"
+    modalities: [video, audio, transcript]
+    stakes: medium
+    use: pretrain
+  - name: mu3d
+    ref: "Lloyd et al., 2019 — Miami University Deception Detection Database, 320 videos"
+    modalities: [video, audio]
+    stakes: low
+    use: pretrain + LODO test
+  - name: dolos
+    ref: "Guo et al., ICCV 2023 — 1,675 game-show clips"
+    modalities: [video, audio]
+    stakes: medium
+    use: pretrain
+
+own:
+  - name: telltale_home_v1
+    protocol: docs/DATA_COLLECTION.md
+    target_subjects: 120
+    answers_per_subject: 24   # 12 truthful / 12 deceptive, counterbalanced
+    capture: [glasses_pov, phone_frontal, lav_mic]
+    stakes: low-medium (small cash bonus for convincing answers)
+    use: fine-tune + primary test
