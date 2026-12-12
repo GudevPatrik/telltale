@@ -1,0 +1,33 @@
+# Runtime configuration (live analysis / server)
+capture:
+  fps: 15
+  audio_sample_rate: 16000
+  window_seconds: 4.0
+  hop_seconds: 1.0
+
+astra:
+  model: gpt-6.3-astra        # override with TELLTALE_ASTRA_MODEL
+  api_key_env: OPENAI_API_KEY
+  mode: fast                  # fast = priority serving tier
+  frames_per_window: 8
+  send_audio: true
+  temperature: 0.0
+  timeout_s: 20
+  enabled: true
+
+fusion:
+  hidden: 128
+  heads: 4
+  layers: 2
+  dropout: 0.2
+  checkpoint: checkpoints/fusion.pt
+
+safety:
+  require_consent: true
+  min_confidence_to_display: 0.15
+  blocked_contexts: [employment, education, law_enforcement, border_control]
+  store_raw_media: false
+
+device:
+  kind: webcam
+  options: {}
