@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+title: "TELLTALE: multimodal deception-cue analysis for smart glasses on GPT-6.3 Astra"
+message: "If you use this software, please cite it as below."
+type: software
+version: 0.4.0
+date-released: 2026-12-20
+license: Apache-2.0
+authors:
+  - name: TELLTALE contributors
