@@ -25,6 +25,7 @@ ourselves decides how much each cue actually matters for <i>this</i> person.
 <a href="#-what-we-measure">Signals</a> ·
 <a href="#-how-we-train-it">Training</a> ·
 <a href="#-from-the-kitchen-table-the-experiment">Experiment</a> ·
+<a href="#-standing-on-three-ideas">Research</a> ·
 <a href="#-hardware">Hardware</a> ·
 <a href="#-quick-start">Quick start</a> ·
 <a href="#-honest-limits">Limits</a>
@@ -233,14 +234,70 @@ Three paradigms × 8 answers: **autobiographical** (real vs invented holiday),
 
 📋 [Data-collection protocol](docs/DATA_COLLECTION.md) · ✍️ [Consent form](docs/CONSENT_FORM.md) · 🏷️ [Annotation guide](docs/ANNOTATION_GUIDE.md)
 
-### Why this design — the prior work that shaped it
+<br>
 
-| Finding | What we took from it |
-|---|---|
-| Untrained people detect lies at ~54 % (Bond & DePaulo, 2006) | The bar is low and noisy; report A′/B″, not just accuracy |
-| Observer body posture shifts truth-detection accuracy (Zloteanu & Richardson, UCL) | Log **posture openness** as a confound, for the speaker *and* the wearer |
-| Facial EMG of the zygomaticus and corrugator tracks spontaneous vs. posed expression | Our AU12 / AU4 proxies target those two muscles |
-| Commercial ocular lie-detection (e.g. eye-tracking kiosks) works only in a controlled booth | Glasses need **modality dropout** and baselining, not a booth |
+## ◉ Standing on three ideas
+
+TELLTALE didn't start from a blank page. Three pieces of prior work shaped three different
+layers of the system: **what the glasses see**, **which muscles matter**, and **how we score
+the result**.
+
+<table>
+<tr>
+<td width="55%"><img src="docs/assets/img/research_eyetap.png"></td>
+<td width="45%">
+
+#### 1 · The eye as camera — *optics layer*
+
+Steve Mann's **EyeTap** puts a two-sided mirror in front of the eye: one side feeds the
+camera *exactly* what the wearer sees, the other projects the display back along the same
+line of sight.
+
+**What we took:** the glasses camera is the interviewer's own viewpoint — so features are
+computed from the angle a real conversation happens at, not a lab's frontal camera. It's also
+why the HUD tile sits *in* the line of sight instead of in a corner of the phone.
+
+</td>
+</tr>
+<tr>
+<td width="55%"><img src="docs/assets/img/research_emg_tau.jpg"></td>
+<td width="45%">
+
+#### 2 · Two muscles, one lie — *face layer*
+
+Tel Aviv University recorded facial EMG while pairs played a **sender / receiver** game
+("KAV" or "ETZ" — repeat it or swap it). Human receivers guessed at chance; the electrodes on
+the **zygomaticus major** (cheek) and **corrugator** (brow) did far better, and people split
+into "cheek liars" and "brow liars".
+
+**What we took:** our two strongest face features are AU12 (zygomaticus) and AU4 (corrugator)
+proxies — from a camera, no electrodes. The "people lie with different muscles" finding is
+exactly why we baseline **per person**. And our home "two truths and a lie" rounds are a
+looser version of their sender/receiver protocol.
+
+</td>
+</tr>
+<tr>
+<td width="55%"><img src="docs/assets/img/research_ucl_poster.jpg"></td>
+<td width="45%">
+
+#### 3 · The observer changes the result — *scoring layer*
+
+Zloteanu & Richardson (UCL) had 80 people judge truthful and deceptive videos while sitting
+in an **open** or **closed** posture. Open-posture observers were more accurate on truths
+(77.5 % vs 66.3 %), lies stayed near chance, and the effect held up in **signal-detection**
+analysis (A′), not just raw accuracy.
+
+**What we took:**
+* we report **A′ and B″**, not only accuracy — a "lie-biased" model can look accurate
+* posture openness is logged for **both** people as a confound
+* ~54 % human accuracy (Bond & DePaulo) is the floor we must beat **across** datasets
+
+</td>
+</tr>
+</table>
+
+<sub>Figures reproduced for commentary with credit to their authors — see <a href="CREDITS.md">CREDITS.md</a>.</sub>
 
 <br>
 

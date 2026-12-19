@@ -25,6 +25,14 @@ Because of the NonCommercial term, these images may not be used in commercial di
 | `docs/assets/img/meta_display_projector.jpg` | same article |
 | `docs/assets/img/meta_display_waveguide.jpg` | same article |
 
+## Research figures
+
+| File | Source | Notes |
+|---|---|---|
+| `docs/assets/img/research_eyetap.png` | Steve Mann, "The EyeTap Principle", Generation-4 Digital Eye Glass, *IEEE Spectrum* 50(2), 2013 | Diagram by Steve Mann; verify licence of the copy used before publishing |
+| `docs/assets/img/research_emg_tau.jpg` | Shuster, A., Inzelberg, L., Ossmy, O., Izakson, L., Hanein, Y., & Levy, D. J. (2021). Lie to my face: An electromyography approach to the study of deceptive behavior. *Brain and Behavior*, 11(12), e2386. [doi:10.1002/brb3.2386](https://doi.org/10.1002/brb3.2386) | Excerpt of Figure 1 (setup, task, behavioural results); open-access article — check the article's licence |
+| `docs/assets/img/research_ucl_poster.jpg` | Zloteanu, M., & Richardson, D. C. *Social acuity: the effect of body posture on the recognition of facial expressions of emotions and deception detection.* Poster, University College London | Reproduced for commentary; ask the authors before any commercial use |
+
 ## Project photos (supplied by the project owner)
 
 | File | Notes |
@@ -40,6 +48,8 @@ Because of the NonCommercial term, these images may not be used in commercial di
 ## Research referenced
 
 * Bond, C. F., & DePaulo, B. M. (2006). Accuracy of deception judgments. *Personality and Social Psychology Review*, 10(3).
+* Mann, S. (2013). My "augmediated" life. *IEEE Spectrum*, 50(2).
+* Shuster, A., et al. (2021). Lie to my face: An electromyography approach to the study of deceptive behavior. *Brain and Behavior*, 11(12), e2386.
 * Zloteanu, M., & Richardson, D. C. Social acuity: the effect of body posture on the recognition of facial expressions of emotions and deception detection. University College London.
 * Ekman, P. (2002). *MicroExpression Training Tool (METT)*.
 * Grier, J. B. (1971). Nonparametric indexes for sensitivity and bias. *Psychological Bulletin*, 75(6).
