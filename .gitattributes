@@ -1,0 +1,15 @@
+# Language stats: count source code, not generated or binary files
+sdk/ts/package-lock.json linguist-generated=true
+edge/Cargo.lock linguist-generated=true
+docs/** linguist-documentation=true
+*.gif binary
+*.jpg binary
+*.png binary
+
+# Normalise line endings
+*.py text eol=lf
+*.rs text eol=lf
+*.ts text eol=lf
+*.kt text eol=lf
+*.kts text eol=lf
+*.swift text eol=lf
