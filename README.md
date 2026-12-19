@@ -257,6 +257,29 @@ Three paradigms × 8 answers: **autobiographical** (real vs invented holiday),
 </tr>
 </table>
 
+### Inside Meta's glasses
+
+We port TELLTALE to Meta hardware first: Ray-Ban Meta and Oakley Meta for audio-only cues,
+and Meta Ray-Ban Display for the HUD tile. Before writing a line of the adapter we studied how
+the frames are built: where the camera, mic array and SoC sit, how much battery headroom there is
+for continuous streaming, and where the display's light engine lives.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/assets/img/meta_oakley_teardown.jpg"><br><sub><b>Oakley Meta HSTN, fully apart.</b> Camera, five-mic array, speakers and battery all live in the arms — the streaming budget is set by that small cell.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_oakley_boards.jpg"><br><sub><b>The boards.</b> Qualcomm AR1 Gen 1, the same platform as Ray-Ban Meta, so one adapter covers both.</sub></td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/assets/img/meta_display_teardown.jpg"><br><sub><b>Meta Ray-Ban Display, disassembled.</b> The target for the HUD tile: a 600×600 monocular display in the right lens.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_display_projector.jpg"><br><sub><b>The light engine</b> — lens, homogenizer and LCoS panel. Brightness and refresh limits here decide how small and simple our tile has to be.</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/assets/img/meta_display_waveguide.jpg"><br><sub><b>Geometric waveguide</b> separated from the outer lenses — the reason the tile is invisible to the person you're talking to.</sub></td>
+</tr>
+</table>
+
+<sub>Teardown photos © iFixit, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a> — see <a href="CREDITS.md">CREDITS.md</a>.</sub>
+
 | | Device | Cam | Mic | HUD | Status |
 |:-:|---|:-:|:-:|:-:|---|
 | 🟢 | Any UVC webcam · phone WebRTC bridge | ✓ | ✓ | phone | **supported** |

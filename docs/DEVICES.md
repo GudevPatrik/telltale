@@ -98,6 +98,24 @@ Run `telltale devices` for the live list from [`devices/registry.py`](../src/tel
 > Vendor terms change. Several vendors restrict biometric or face analysis by third-party apps;
 > every integration must be re-checked against the current developer agreement before release.
 
+## 4b. Meta hardware notes
+
+| | Ray-Ban Meta / Oakley Meta | Meta Ray-Ban Display |
+|---|---|---|
+| SoC | Qualcomm AR1 Gen 1 | same family (see iFixit teardown) |
+| Camera | 12 MP ultra-wide | 12 MP |
+| Mics | 5-mic array | multi-mic array |
+| Display | none → audio cue / phone | 600×600 monocular, geometric waveguide |
+| Our path | phone live-stream bridge → WebRTC | phone bridge + HUD tile when 3rd-party apps open |
+| Constraint | small battery in the arms limits continuous streaming | glued frame; plan for thermal limits |
+
+<p align="center">
+  <img src="assets/img/meta_oakley_teardown.jpg" width="49%">
+  <img src="assets/img/meta_display_teardown.jpg" width="49%">
+</p>
+
+<sub>Photos © iFixit, CC BY-NC-SA 3.0.</sub>
+
 ## 5. Output modes
 
 | Device type | How a report is shown |

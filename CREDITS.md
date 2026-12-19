@@ -14,6 +14,19 @@ The people shown are **not** TELLTALE participants; the photos illustrate typica
 | `docs/assets/img/real_visionpro.jpg` | Bram Van Oost | [Unsplash](https://unsplash.com/photos/a-man-in-a-white-shirt-wearing-a-pair-of-virtual-glasses-vpAeVQAnJcU) | [Unsplash License](https://unsplash.com/license) |
 | `docs/assets/img/real_glass.jpg` | Zugaldia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Glass_detail.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) — resized |
 
+## Teardown photos (iFixit)
+
+© iFixit, licensed [CC BY-NC-SA 3.0](https://creativecommons.org/licenses/by-nc-sa/3.0/). Resized only.
+Because of the NonCommercial term, these images may not be used in commercial distributions of this repository.
+
+| File | Source |
+|---|---|
+| `docs/assets/img/meta_oakley_teardown.jpg` | [Oakley x Meta HSTN teardown](https://www.ifixit.com/News/112649/oakley-x-meta-hstn-smartglasses-teardown-cool-shades-tough-fix) |
+| `docs/assets/img/meta_oakley_boards.jpg` | same article |
+| `docs/assets/img/meta_display_teardown.jpg` | [Meta Ray-Ban Display teardown](https://www.ifixit.com/News/113543/theres-groundbreaking-waveguide-tech-inside-metas-800-ar-glasses-but-dont-count-on-fixing-them) |
+| `docs/assets/img/meta_display_projector.jpg` | same article |
+| `docs/assets/img/meta_display_waveguide.jpg` | same article |
+
 ## Project photos (supplied by the project owner)
 
 | File | Notes |
