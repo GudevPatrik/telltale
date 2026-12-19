@@ -1,6 +1,6 @@
-# Data collection protocol — `telltale_home_v1`
+# Data collection protocol: `telltale_home_v1`
 
-All sessions are recorded **at home** — a kitchen table, a sofa, a desk — with friends,
+All sessions are recorded **at home** (a kitchen table, a sofa, a desk) with friends,
 family and volunteers, because that is where smart glasses are actually worn. Lab-only data
 (perfect lighting, frontal camera, silent room) does not transfer to glasses.
 
@@ -13,7 +13,7 @@ family and volunteers, because that is where smart glasses are actually worn. La
 
 | Item | Purpose |
 |---|---|
-| Camera smart glasses worn by the interviewer | POV stream — the deployment viewpoint |
+| Camera smart glasses worn by the interviewer | POV stream, the deployment viewpoint |
 | Phone on a mini tripod, facing the participant | frontal reference stream |
 | Clip-on lavalier mic on the participant | clean voice, separates them from the wearer |
 | Laptop running `telltale record` | session clock, question prompts, card log |
@@ -44,15 +44,15 @@ sequenceDiagram
 
 ### Three paradigms (8 answers each)
 
-1. **Autobiographical** — "Tell me about your last holiday." The card says whether to describe a
+1. **Autobiographical.** "Tell me about your last holiday." The card says whether to describe a
    real trip or invent one. Prepared lies (2 min prep) and spontaneous lies are mixed.
-2. **Hidden envelope (mock theft)** — before the round, the participant is left alone with a
+2. **Hidden envelope (mock theft).** Before the round, the participant is left alone with a
    dresser drawer. The card tells them whether to take the €5 note from the envelope. They then
    deny or admit taking it.
-3. **Opinion** — participant states their real opinion on a mild topic, or argues the opposite
+3. **Opinion.** The participant states their real opinion on a mild topic, or argues the opposite
    as if it were theirs.
 
-**Stakes.** A small bonus (€5) if the interviewer fails to tell which answers were lies — enough to
+**Stakes.** A small bonus (€5) if the interviewer fails to tell which answers were lies. That is enough to
 create motivation without making anyone uncomfortable.
 
 **Counterbalancing.** Card order is generated per participant (`scripts/make_cards.py`), with

@@ -1,4 +1,4 @@
-"""CueFusionNet — the part of TELLTALE that we actually train.
+"""CueFusionNet: the part of TELLTALE that we actually train.
 
 Inputs per window t (sequence of T windows for one answer):
     face_z    (14)  baseline-normalised facial features

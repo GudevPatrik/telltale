@@ -1,6 +1,6 @@
 # How we train TELLTALE
 
-> TL;DR — GPT-6.3 Astra is **frozen** and used as a perceptual annotator. What we train is
+> GPT-6.3 Astra is **frozen** and used as a perceptual annotator. What we train is
 > **CueFusionNet**, a ~0.9 M-parameter temporal fusion head that learns how much to trust each
 > modality for each person, on top of baseline-normalised features and Astra's ratings.
 
@@ -13,7 +13,7 @@
 | Approach | Problem |
 |---|---|
 | Zero-shot prompt to a frontier model | Uncalibrated, prompt-sensitive, inherits stereotypes, cannot be audited against ground truth |
-| End-to-end video model trained from scratch | Deception datasets are tiny (hundreds of clips) — it memorises identities and backgrounds |
+| End-to-end video model trained from scratch | Deception datasets are tiny (hundreds of clips), so it memorises identities and backgrounds |
 | **Frozen Astra perception + small trained fusion head** | Astra gives rich, general behavioural descriptions; the head is small enough to train on small data, is calibrated, and every prediction decomposes into modality contributions |
 
 ## 1. Data
@@ -31,7 +31,7 @@ we never redistribute them.
 | Box of Lies (Soldner 2019) | game-show dialogue | TV | medium | pre-train |
 | DOLOS (Guo 2023) | 1,675 clips | game show | medium | pre-train |
 
-### 1.2 Our own data — `telltale_home_v1`
+### 1.2 Our own data: `telltale_home_v1`
 
 Recorded at home, through the glasses, with friends and volunteers who signed the
 [consent form](CONSENT_FORM.md).
@@ -67,7 +67,7 @@ For every answer, a 4 s window slides with a 1 s hop. Per window:
 and every later window is expressed as deviation from that person's own baseline.
 This single step matters more than any architecture choice.
 
-## 3. Model — CueFusionNet
+## 3. Model: CueFusionNet
 
 ```
 per-modality MLP ─► modality tokens ─► modality dropout (p=0.25)
@@ -102,8 +102,8 @@ Stage order: **pre-train** on public corpora → **fine-tune** on `telltale_home
 ## 5. Calibration & uncertainty
 
 * Temperature scaling on validation logits ([`calibration.py`](../src/telltale/fusion/calibration.py))
-* MC-dropout (12–20 passes) → 10th–90th percentile band
-* `confidence ∈ {insufficient, low, moderate}` — there is deliberately no "high"
+* MC-dropout (12-20 passes) → 10th-90th percentile band
+* `confidence ∈ {insufficient, low, moderate}`. There is deliberately no "high"
 * Reports with `insufficient` confidence are **never shown** to the wearer
 
 ## 6. Evaluation
@@ -115,7 +115,7 @@ Stage order: **pre-train** on public corpora → **fine-tune** on `telltale_home
 | AUC, balanced accuracy | standard discrimination |
 | truth accuracy / lie accuracy | same decomposition used in human-observer studies |
 | **A′** (Grier) | non-parametric sensitivity, 0.5 = chance |
-| **B″** | response bias — are we "lie-biased"? |
+| **B″** | response bias: is the model "lie-biased"? |
 | ECE, Brier | calibration |
 | FPR gap across groups | fairness: are some groups flagged more often when truthful? |
 
@@ -130,9 +130,9 @@ that cannot beat humans *across datasets* is not shipped.
 
 | Split | AUC | A′ | B″ | ECE | max FPR gap |
 |---|---|---|---|---|---|
-| 5-fold subject-grouped (home_v1) | — | — | — | — | — |
-| LODO → Real-Life Trial | — | — | — | — | — |
-| LODO → MU3D | — | — | — | — | — |
+| 5-fold subject-grouped (home_v1) | TBD | TBD | TBD | TBD | TBD |
+| LODO → Real-Life Trial | TBD | TBD | TBD | TBD | TBD |
+| LODO → MU3D | TBD | TBD | TBD | TBD | TBD |
 
 ## 7. Reproducing
 

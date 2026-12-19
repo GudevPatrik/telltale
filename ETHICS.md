@@ -1,6 +1,6 @@
 # Ethics & responsible use
 
-**There is no reliable lie detector — human or machine.** Behavioural cues of deception are
+**There is no reliable lie detector, human or machine.** Behavioural cues of deception are
 weak, context-dependent and overlap heavily with anxiety, cognitive load, culture and
 neurodivergence. TELLTALE is built around that fact.
 
@@ -22,13 +22,13 @@ data, relative to the speaker's own baseline, with an uncertainty band. It never
 
 ## Legal context (non-exhaustive, not legal advice)
 
-* **EU AI Act** — emotion-recognition systems are prohibited in workplaces and education
+* **EU AI Act:** emotion-recognition systems are prohibited in workplaces and education
   (Art. 5(1)(f)); biometric categorisation and remote biometric identification are tightly
   restricted; most other uses are high-risk.
-* **GDPR Art. 9** — facial and voice data processed to identify a person are special-category data.
-* **US** — Employee Polygraph Protection Act (1988) restricts lie-detector use in employment;
+* **GDPR Art. 9:** facial and voice data processed to identify a person are special-category data.
+* **US:** Employee Polygraph Protection Act (1988) restricts lie-detector use in employment;
   Illinois BIPA, Texas CUBI and similar state laws regulate face geometry.
-* **Recording-consent laws** — many jurisdictions require all-party consent to record audio.
+* **Recording-consent laws:** many jurisdictions require all-party consent to record audio.
 
 ## Fairness
 

@@ -1,4 +1,4 @@
-# Participant information & consent — TELLTALE home study
+# Participant information and consent: TELLTALE home study
 
 *Template. Adapt to your local law (GDPR Art. 9 treats facial and voice data used for
 identification as special-category biometric data) and, if you are at a university, to your
@@ -31,7 +31,7 @@ Only the research team sees raw video.
 - You can request a copy of your data.
 - Your name is never stored with the data.
 
-**Payment** — €10 for taking part, plus up to €5 bonus.
+**Payment:** €10 for taking part, plus up to €5 bonus.
 
 ---
 

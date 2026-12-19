@@ -58,7 +58,7 @@ class ModalityScore(BaseModel):
 
 
 class CueReport(BaseModel):
-    """What TELLTALE returns. Note: no boolean 'is_lie' field — by design."""
+    """What TELLTALE returns. Note: no boolean 'is_lie' field, by design."""
 
     t_start: float
     t_end: float

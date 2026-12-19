@@ -2,7 +2,7 @@
 
 Astra is used as a *perceptual annotator*: it watches the window (frames +
 audio), transcribes speech and rates a fixed set of behavioural dimensions.
-It is explicitly forbidden from issuing a truth/lie verdict — that decision
+It is explicitly forbidden from issuing a truth/lie verdict. That decision
 belongs to the trained, calibrated fusion head, not to a prompt.
 """
 

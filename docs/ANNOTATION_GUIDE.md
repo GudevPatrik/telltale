@@ -3,9 +3,9 @@
 Ground-truth labels (truth / lie) come **only** from the logged instruction cards. Human
 annotation is used for three other things:
 
-1. **Segment boundaries** — exact start/end of each answer, and the end of each question
+1. **Segment boundaries:** exact start/end of each answer, and the end of each question
    (needed for response-latency features).
-2. **Quality flags** — face out of frame, crosstalk, someone walked in, laughter breaking the
+2. **Quality flags:** face out of frame, crosstalk, someone walked in, laughter breaking the
    protocol.
 3. **Behaviour codes** on a 20 % subset, to check that Astra's ratings agree with trained humans
    (target Cohen's κ ≥ 0.6 per dimension).

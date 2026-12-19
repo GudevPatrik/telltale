@@ -56,7 +56,7 @@ class DeviceAdapter(abc.ABC):
         """Devices with an outward-facing privacy LED must have it on while recording."""
         return True
 
-    async def render(self, report: CueReport) -> None:  # noqa: B027 — optional sink
+    async def render(self, report: CueReport) -> None:  # noqa: B027 (optional sink)
         pass
 
     async def close(self) -> None:  # noqa: B027

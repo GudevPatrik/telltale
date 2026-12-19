@@ -43,17 +43,17 @@ radio to sustain a WebRTC uplink; the glasses do not.
 
 ## 2. Clock synchronisation
 
-Three clocks are involved: glasses, phone, host. Uncorrected, audio and video drift 50–300 ms
-over a 30-minute session — enough to pin a lip press to the wrong word.
+Three clocks are involved: glasses, phone, host. Uncorrected, audio and video drift 50-300 ms
+over a 30-minute session, which is enough to pin a lip press to the wrong word.
 
-1. **Offset estimation** — every 10 s the host sends a ping over the control channel and records
+1. **Offset estimation.** Every 10 s the host sends a ping over the control channel and records
    four timestamps (NTP-style). The lowest-RTT quartile of the last 16 exchanges gives the offset;
    a linear fit over time gives drift. ([`capture/sync.py`](../src/telltale/capture/sync.py))
-2. **Restamping** — every packet's device timestamp is converted to host time.
-3. **Jitter buffer** — `WindowAligner` releases a 4 s window only when both audio and video
+2. **Restamping.** Every packet's device timestamp is converted to host time.
+3. **Jitter buffer.** `WindowAligner` releases a 4 s window only when both audio and video
    covering it have arrived, or after a 600 ms timeout. A late modality is marked *invalid*
    (the model has learnt to cope with that via modality dropout); it is never interpolated.
-4. **Session anchors** — a clap at start and end of recorded sessions lets offline extraction
+4. **Session anchors.** A clap at start and end of recorded sessions lets offline extraction
    verify residual offset < 1 frame.
 
 <p align="center"><img src="assets/img/real_hud_bench.jpg" width="60%"></p>
@@ -62,14 +62,14 @@ over a 30-minute session — enough to pin a lip press to the wrong word.
 
 | Stage | Budget |
 |---|---|
-| Glasses → phone (BT/Wi-Fi Direct) | 40–80 ms |
-| Phone → host (WebRTC) | 30–60 ms |
+| Glasses → phone (BT/Wi-Fi Direct) | 40-80 ms |
+| Phone → host (WebRTC) | 30-60 ms |
 | Window fill (hop) | 1000 ms |
 | Local perception (face/pose/prosody) | 60 ms on a laptop GPU |
-| GPT-6.3 Astra call (8 frames + 4 s audio) | 600–1200 ms |
+| GPT-6.3 Astra call (8 frames + 4 s audio) | 600-1200 ms |
 | Fusion + MC-dropout | 15 ms |
 | HUD render | 30 ms |
-| **Glance-to-update** | **≈ 2–2.5 s** |
+| **Glance-to-update** | **≈ 2-2.5 s** |
 
 Astra runs on every window but its result is allowed to arrive one hop late; the fusion head
 uses the latest Astra vector it has, so a slow API call never blocks the HUD.
@@ -78,11 +78,11 @@ uses the latest Astra vector it has, so a slow API call never blocks the HUD.
 
 | Device | Cam | Mic | Display | Path | Status |
 |---|:-:|:-:|:-:|---|---|
-| Any UVC webcam | ✓ | ✓ | – | direct | **supported** |
+| Any UVC webcam | ✓ | ✓ | - | direct | **supported** |
 | Companion-phone WebRTC bridge | ✓ | ✓ | phone | WebRTC/RTMP | **supported** |
 | Android XR glasses (Google, Samsung & partners) | ✓ | ✓ | ✓ | Android XR SDK on phone | experimental |
 | Google Glass Enterprise Edition 2 | ✓ | ✓ | ✓ | native Android 8.1 app | legacy (sales ended 2023) |
-| Ray-Ban Meta / Oakley Meta | ✓ | ✓ | – | Meta wearables toolkit / live-stream | experimental |
+| Ray-Ban Meta / Oakley Meta | ✓ | ✓ | - | Meta wearables toolkit / live-stream | experimental |
 | Meta Ray-Ban Display | ✓ | ✓ | ✓ | pending third-party access | planned |
 | Vuzix M400 / M4000 | ✓ | ✓ | ✓ | native Android | experimental |
 | XREAL One Pro + Eye | ✓ | ✓ | ✓ | USB-C tether | experimental |
@@ -91,7 +91,7 @@ uses the latest Astra vector it has, so a slow API call never blocks the HUD.
 | Brilliant Labs Frame / Halo | ✓ | ✓ | ✓ | open firmware, BLE | experimental |
 | Rokid AR / AI glasses | ✓ | ✓ | ✓ | Rokid SDK | planned |
 | RealWear Navigator 520 | ✓ | ✓ | ✓ | native Android | planned |
-| Even Realities G1 / G2 | – | ✓ | ✓ | BLE, voice-only mode | planned |
+| Even Realities G1 / G2 | - | ✓ | ✓ | BLE, voice-only mode | planned |
 
 Run `telltale devices` for the live list from [`devices/registry.py`](../src/telltale/devices/registry.py).
 
@@ -129,6 +129,6 @@ Run `telltale devices` for the live list from [`devices/registry.py`](../src/tel
 ## 6. Adding a device
 
 1. Add a `DeviceProfile` to `registry.py`.
-2. If it can stream to a URL, you are done — use `StreamBridgeAdapter(url=...)`.
+2. If it can stream to a URL, you are done: use `StreamBridgeAdapter(url=...)`.
 3. Otherwise subclass `DeviceAdapter`, implement `connect`, `stream`, `ping`, `render`.
 4. Add a fixture recording under `tests/fixtures/devices/<key>/` and a sync test.

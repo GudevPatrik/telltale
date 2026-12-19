@@ -13,7 +13,7 @@ from rich.table import Table
 
 from telltale.config import load_config
 
-app = typer.Typer(add_completion=False, help="TELLTALE — multimodal deception-cue analysis.")
+app = typer.Typer(add_completion=False, help="TELLTALE: multimodal deception-cue analysis.")
 console = Console()
 
 
@@ -24,8 +24,8 @@ def devices():
 
     t = Table("key", "device", "cam", "mic", "hud", "transport", "status")
     for p in PROFILES.values():
-        t.add_row(p.key, p.name, "✓" if p.camera else "–", "✓" if p.microphone else "–",
-                  "✓" if p.display else "–", p.transport, p.status)
+        t.add_row(p.key, p.name, "✓" if p.camera else "-", "✓" if p.microphone else "-",
+                  "✓" if p.display else "-", p.transport, p.status)
     console.print(t)
 
 
@@ -71,7 +71,7 @@ def live(device: str = "webcam", url: str = typer.Option(None),
     engine = TelltaleEngine(cfg, dev, guard)
 
     async def go():
-        console.print("[yellow]Calibrating baseline — ask neutral questions for ~60 s…[/]")
+        console.print("[yellow]Calibrating baseline, ask neutral questions for ~60 s...[/]")
         loop = asyncio.get_running_loop()
         loop.call_later(60, engine.end_calibration)
         async for r in engine.run():

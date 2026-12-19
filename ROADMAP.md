@@ -36,7 +36,7 @@ running.
 | **Fraud-call research (consented)** | Bank or insurer call-centre studies where callers opt in, scores never shown to agents live | research only |
 | **Accessibility** | Describing facial expressions and tone for blind or autistic users, without any deception scoring | exploring |
 
-### Not on the roadmap — and blocked in code
+### Not on the roadmap (blocked in code)
 
 Hiring, education/exams, policing, border control, insurance claims decisions, covert
 recording of people who have not agreed. See [ETHICS.md](ETHICS.md).

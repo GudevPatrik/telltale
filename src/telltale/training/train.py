@@ -3,7 +3,7 @@
 Key protocol decisions (see docs/TRAINING.md for the reasoning):
   * Subject-grouped K-fold: no person ever appears in both train and test.
   * Leave-one-dataset-out (LODO) as the headline generalisation number.
-  * Balanced BCE (pos_weight) — most datasets are not 50/50.
+  * Balanced BCE (pos_weight), since most datasets are not 50/50.
   * Early stopping on validation AUC; temperature fitted on the validation fold.
 """
 

@@ -100,7 +100,7 @@ class AstraClient:
                     text={"format": {"type": "json_schema", **OBSERVATION_SCHEMA}},
                 )
                 return AstraObservation.model_validate(json.loads(resp.output_text))
-            except Exception as e:  # noqa: BLE001 — network / schema errors are retried
+            except Exception as e:  # noqa: BLE001 (network and schema errors are retried)
                 last_err = e
                 time.sleep(0.5 * 2**attempt)
         raise RuntimeError(f"Astra observation failed: {last_err}")

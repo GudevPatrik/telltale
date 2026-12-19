@@ -1,7 +1,7 @@
 """Body & hand behaviour: adaptors (self-touch), illustrators, posture openness.
 
 Posture openness is included because open vs. closed body posture changes how
-observers *perceive* honesty (Zloteanu & Richardson, UCL) — we log it as a
+observers *perceive* honesty (Zloteanu & Richardson, UCL). We log it as a
 potential confound, not as a cue of deception by itself.
 """
 

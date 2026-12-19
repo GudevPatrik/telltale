@@ -1,9 +1,9 @@
 """Catalogue of target wearables.
 
-`status` is honest: only `webcam` and the generic WebRTC/RTMP bridges are
+`status` reflects what is tested: only `webcam` and the generic WebRTC/RTMP bridges are
 implemented and tested in this repository today. Everything else is a
 profile describing *how* we intend to integrate, tracked in ROADMAP.md.
-Vendor SDK names are hints — check each vendor's current developer terms,
+Vendor SDK names are hints. Check each vendor's current developer terms,
 some restrict camera access or third-party biometric processing.
 """
 

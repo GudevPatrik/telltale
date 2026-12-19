@@ -1,4 +1,4 @@
-"""TELLTALE — multimodal deception-cue analysis built on OpenAI GPT-6.3 Astra.
+"""TELLTALE: multimodal deception-cue analysis built on OpenAI GPT-6.3 Astra.
 
 TELLTALE never outputs a verdict of "lie" or "truth". It outputs a *cue score*:
 a calibrated estimate of how strongly the observed behaviour resembles the
