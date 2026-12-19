@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <defs>
+    <style>
+      .n{fill:#e6edf3;font-size:13px;font-weight:600}
+      .d{fill:#8b949e;font-size:10.5px}
+      .h{fill:#58a6ff;font-size:10px;letter-spacing:1.5px}
+      .st{opacity:.25;animation:on 10s infinite}
+      .s1{animation-delay:0s}.s2{animation-delay:1.6s}.s3{animation-delay:3.2s}.s4{animation-delay:4.8s}.s5{animation-delay:6.4s}
+      @keyframes on{0%{opacity:.25}4%{opacity:1}70%{opacity:1}80%,100%{opacity:.25}}
+    </style>
+  </defs>
+  <rect width="1200" height="260" rx="14" fill="#0d1117"/>
+  <text x="28" y="30" class="h">HOW THE MODEL IS TRAINED · 5 STAGES</text>
+  <line x1="120" y1="120" x2="1080" y2="120" stroke="#30363d" stroke-width="2"/>
+  <line x1="120" y1="120" x2="120" y2="120" stroke="#f0a500" stroke-width="3">
+    <animate attributeName="x2" values="120;1080;1080" keyTimes="0;.75;1" dur="10s" repeatCount="indefinite"/>
+  </line>
+  <g class="st s1"><circle cx="120" cy="120" r="14" fill="#161b22" stroke="#f0a500" stroke-width="2"/><text x="120" y="125" text-anchor="middle" class="n">1</text>
+    <text x="120" y="165" text-anchor="middle" class="n">Collect</text><text x="120" y="183" text-anchor="middle" class="d">home sessions, consent</text><text x="120" y="198" text-anchor="middle" class="d">ground-truth by protocol</text></g>
+  <g class="st s2"><circle cx="360" cy="120" r="14" fill="#161b22" stroke="#f0a500" stroke-width="2"/><text x="360" y="125" text-anchor="middle" class="n">2</text>
+    <text x="360" y="165" text-anchor="middle" class="n">Extract</text><text x="360" y="183" text-anchor="middle" class="d">face · voice · gesture</text><text x="360" y="198" text-anchor="middle" class="d">+ Astra annotations</text></g>
+  <g class="st s3"><circle cx="600" cy="120" r="14" fill="#161b22" stroke="#f0a500" stroke-width="2"/><text x="600" y="125" text-anchor="middle" class="n">3</text>
+    <text x="600" y="165" text-anchor="middle" class="n">Pre-train</text><text x="600" y="183" text-anchor="middle" class="d">public corpora</text><text x="600" y="198" text-anchor="middle" class="d">(RLT, MU3D, DOLOS…)</text></g>
+  <g class="st s4"><circle cx="840" cy="120" r="14" fill="#161b22" stroke="#f0a500" stroke-width="2"/><text x="840" y="125" text-anchor="middle" class="n">4</text>
+    <text x="840" y="165" text-anchor="middle" class="n">Fine-tune</text><text x="840" y="183" text-anchor="middle" class="d">glasses-POV data</text><text x="840" y="198" text-anchor="middle" class="d">subject-grouped 5-fold</text></g>
+  <g class="st s5"><circle cx="1080" cy="120" r="14" fill="#161b22" stroke="#3fb950" stroke-width="2"/><text x="1080" y="125" text-anchor="middle" class="n">5</text>
+    <text x="1080" y="165" text-anchor="middle" class="n">Calibrate</text><text x="1080" y="183" text-anchor="middle" class="d">temperature + MC-dropout</text><text x="1080" y="198" text-anchor="middle" class="d">fairness audit, LODO</text></g>
+  <text x="600" y="240" text-anchor="middle" class="d">labels come from what the participant was instructed to do — never from what an annotator believes</text>
+</svg>

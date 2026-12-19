@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace">
+  <defs>
+    <clipPath id="c"><rect x="130" y="40" width="760" height="230"/></clipPath>
+    <style>
+      .lab{fill:#8b949e;font-size:12px}
+      .h{fill:#58a6ff;font-size:10px;letter-spacing:1.5px}
+      .tr{fill:none;stroke-width:2;stroke-linejoin:round}
+      .scroll{animation:s 8s linear infinite}
+      @keyframes s{from{transform:translateX(0)}to{transform:translateX(-760px)}}
+    </style>
+  </defs>
+  <rect width="1200" height="300" rx="14" fill="#0d1117"/>
+  <text x="28" y="28" class="h">LIVE MODALITY STREAMS · BASELINE-NORMALISED (z)</text>
+  <text x="28" y="90" class="lab">face</text>
+  <text x="28" y="160" class="lab">voice</text>
+  <text x="28" y="230" class="lab">gesture</text>
+  <g stroke="#21262d"><line x1="130" y1="85" x2="890" y2="85"/><line x1="130" y1="155" x2="890" y2="155"/><line x1="130" y1="225" x2="890" y2="225"/></g>
+  <rect x="510" y="40" width="120" height="230" fill="#f0a500" opacity=".07"/>
+  <text x="570" y="290" class="lab" text-anchor="middle" style="fill:#f0a500">answer to Q7</text>
+  <g clip-path="url(#c)">
+    <g class="scroll">
+      <path class="tr" stroke="#d2a8ff" d="M130 85 L170 82 L210 88 L250 84 L290 86 L330 80 L370 87 L410 85 L450 83 L490 86 L520 70 L540 98 L560 62 L580 92 L600 75 L640 86 L680 84 L720 88 L760 83 L800 86 L840 84 L890 85 L930 82 L970 88 L1010 84 L1050 86 L1090 80 L1130 87 L1170 85 L1210 83 L1250 86 L1280 70 L1300 98 L1320 62 L1340 92 L1360 75 L1400 86 L1440 84 L1480 88 L1520 83 L1560 86 L1600 84 L1650 85"/>
+      <path class="tr" stroke="#79c0ff" d="M130 155 L170 150 L210 160 L250 152 L290 158 L330 151 L370 157 L410 154 L450 156 L490 153 L520 140 L540 172 L560 135 L580 168 L600 146 L640 156 L680 152 L720 158 L760 154 L800 156 L840 153 L890 155 L930 150 L970 160 L1010 152 L1050 158 L1090 151 L1130 157 L1170 154 L1210 156 L1250 153 L1280 140 L1300 172 L1320 135 L1340 168 L1360 146 L1400 156 L1440 152 L1480 158 L1520 154 L1560 156 L1600 153 L1650 155"/>
+      <path class="tr" stroke="#7ee787" d="M130 225 L170 223 L210 227 L250 224 L290 226 L330 222 L370 228 L410 225 L450 224 L490 226 L520 212 L540 230 L560 205 L580 232 L600 218 L640 226 L680 224 L720 227 L760 223 L800 226 L840 224 L890 225 L930 223 L970 227 L1010 224 L1050 226 L1090 222 L1130 228 L1170 225 L1210 224 L1250 226 L1280 212 L1300 230 L1320 205 L1340 232 L1360 218 L1400 226 L1440 224 L1480 227 L1520 223 L1560 226 L1600 224 L1650 225"/>
+    </g>
+  </g>
+  <!-- gauge -->
+  <g transform="translate(1045 165)">
+    <path d="M-95 0 A95 95 0 0 1 95 0" fill="none" stroke="#21262d" stroke-width="14" stroke-linecap="round"/>
+    <path d="M-95 0 A95 95 0 0 1 95 0" fill="none" stroke="#f0a500" stroke-width="14" stroke-linecap="round" stroke-dasharray="298" stroke-dashoffset="200">
+      <animate attributeName="stroke-dashoffset" values="230;215;120;95;150;220;230" keyTimes="0;.3;.45;.55;.7;.85;1" dur="8s" repeatCount="indefinite"/>
+    </path>
+    <text y="-30" text-anchor="middle" fill="#e6edf3" font-size="13" font-weight="600">cue score</text>
+    <text y="-8" text-anchor="middle" fill="#8b949e" font-size="11">CI band shown, never a verdict</text>
+    <text x="-95" y="28" text-anchor="middle" fill="#8b949e" font-size="11">0</text><text x="95" y="28" text-anchor="middle" fill="#8b949e" font-size="11">1</text>
+  </g>
+</svg>
