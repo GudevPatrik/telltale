@@ -23,13 +23,13 @@ Because of the NonCommercial term, these images may not be used in commercial di
 | `docs/assets/img/meta_display_projector.jpg` | same article |
 | `docs/assets/img/meta_display_waveguide.jpg` | same article |
 
-## Research figures
+## Research diagrams (redrawn)
 
-| File | Source | Notes |
-|---|---|---|
-| `docs/assets/img/research_eyetap.png` | Steve Mann, "The EyeTap Principle", Generation-4 Digital Eye Glass, *IEEE Spectrum* 50(2), 2013 | Diagram by Steve Mann; verify licence of the copy used before publishing |
-| `docs/assets/img/research_emg_tau.jpg` | Shuster, A., Inzelberg, L., Ossmy, O., Izakson, L., Hanein, Y., & Levy, D. J. (2021). Lie to my face: An electromyography approach to the study of deceptive behavior. *Brain and Behavior*, 11(12), e2386. [doi:10.1002/brb3.2386](https://doi.org/10.1002/brb3.2386) | Excerpt of Figure 1 (setup, task, behavioural results); open-access article — check the article's licence |
-| `docs/assets/img/research_ucl_poster.jpg` | Zloteanu, M., & Richardson, D. C. *Social acuity: the effect of body posture on the recognition of facial expressions of emotions and deception detection.* Poster, University College London | Reproduced for commentary; ask the authors before any commercial use |
+`docs/assets/anim/idea_*.svg` are original diagrams drawn for this repository, after:
+
+* `idea_eyetap.svg` — Steve Mann's EyeTap principle (Mann, *IEEE Spectrum* 50(2), 2013)
+* `idea_emg.svg` — task and results of Shuster et al. (2021), *Brain and Behavior* 11(12), e2386, [doi:10.1002/brb3.2386](https://doi.org/10.1002/brb3.2386)
+* `idea_posture.svg` — results of Zloteanu & Richardson, *Social Acuity* poster, UCL (accuracy values from the poster's table; A′ lines schematic)
 
 ## Project photos (supplied by the project owner)
 
