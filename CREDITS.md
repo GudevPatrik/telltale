@@ -9,8 +9,6 @@ The people shown are **not** TELLTALE participants; the photos illustrate typica
 |---|---|---|---|
 | `docs/assets/img/real_dining.jpg` | Brooke Cagle | [Unsplash](https://unsplash.com/photos/couple-sitting-on-the-dining-table-TxSVqNgnjq4) | [Unsplash License](https://unsplash.com/license) |
 | `docs/assets/img/real_tripod.jpg` | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/woman-recording-fitness-video-on-phone-with-tripod-cIps9jJaiVg) | [Unsplash License](https://unsplash.com/license) |
-| `docs/assets/img/real_boardgame.jpg` | Derek Lee | [Unsplash](https://unsplash.com/photos/a-group-of-people-playing-a-board-game-IaWFSeYMLek) | [Unsplash License](https://unsplash.com/license) |
-| `docs/assets/img/real_webcam.jpg` | Stephen Okonkwo | [Unsplash](https://unsplash.com/photos/a-webcam-attached-to-a-computer-monitor-9Sf6RuUj5cs) | [Unsplash License](https://unsplash.com/license) |
 
 ## Teardown photos (iFixit)
 

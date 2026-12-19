@@ -125,6 +125,8 @@ Astra stays **frozen**. We never fine-tune it and never trust its ratings alone 
 
 <p align="center"><img src="docs/assets/anim/signals.svg" width="100%"></p>
 
+<p align="center"><img src="docs/assets/anim/face_tracking.svg" width="100%"></p>
+
 <details open>
 <summary><b>Face — 14 features</b> · MediaPipe Face Landmarker</summary>
 
@@ -197,18 +199,6 @@ telltale train  data/processed/manifest.csv         # 5-fold CV, writes runs/lat
 We don't record in a lab. Glasses get worn at kitchen tables, on sofas and in cafés, so
 that's where the data comes from — friends, family and volunteers, at home, with cheap gear.
 
-<table>
-<tr>
-<td width="50%"><img src="docs/assets/img/real_dining.jpg"><br><sub><b>The setting.</b> Two people, a table, a normal conversation. The interviewer wears the glasses.</sub></td>
-<td width="50%"><img src="docs/assets/img/real_tripod.jpg"><br><sub><b>Frontal reference.</b> A phone on a mini tripod records the participant's face for ground-truth alignment.</sub></td>
-</tr>
-<tr>
-<td><img src="docs/assets/img/real_boardgame.jpg"><br><sub><b>Low-stakes games.</b> Board-game bluffing and "two truths and a lie" rounds give natural, motivated deception.</sub></td>
-<td><img src="docs/assets/img/real_webcam.jpg"><br><sub><b>Desk capture.</b> Any UVC webcam works for baseline sessions and for building the expression reference set.</sub></td>
-</tr>
-</table>
-
-<sub>Photos above are openly licensed stock photography illustrating typical setups — the people in them are not TELLTALE participants. Credits in <a href="CREDITS.md">CREDITS.md</a>.</sub>
 
 ### Protocol in one picture
 
