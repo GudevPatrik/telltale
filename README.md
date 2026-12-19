@@ -234,7 +234,7 @@ the result**.
 
 <table>
 <tr>
-<td width="55%"><img src="docs/assets/anim/idea_eyetap.svg"></td>
+<td width="55%"><img src="docs/assets/img/idea_eyetap.jpg"></td>
 <td width="45%">
 
 #### 1 · The eye as camera — *optics layer*
@@ -250,7 +250,7 @@ why the HUD tile sits *in* the line of sight instead of in a corner of the phone
 </td>
 </tr>
 <tr>
-<td width="55%"><img src="docs/assets/anim/idea_emg.svg"></td>
+<td width="55%"><img src="docs/assets/img/idea_emg.jpg"></td>
 <td width="45%">
 
 #### 2 · Two muscles, one lie — *face layer*
@@ -268,7 +268,7 @@ looser version of their sender/receiver protocol.
 </td>
 </tr>
 <tr>
-<td width="55%"><img src="docs/assets/anim/idea_posture.svg"></td>
+<td width="55%"><img src="docs/assets/img/idea_posture.jpg"></td>
 <td width="45%">
 
 #### 3 · The observer changes the result — *scoring layer*
@@ -287,7 +287,7 @@ analysis (A′), not just raw accuracy.
 </tr>
 </table>
 
-<sub>Diagrams redrawn by TELLTALE after the original works; numbers are the authors' reported results — full references in <a href="CREDITS.md">CREDITS.md</a>.</sub>
+<sub>Illustrations made for TELLTALE after the original works; numbers are the authors' reported results — full references in <a href="CREDITS.md">CREDITS.md</a>.</sub>
 
 <br>
 

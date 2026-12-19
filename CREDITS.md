@@ -23,13 +23,13 @@ Because of the NonCommercial term, these images may not be used in commercial di
 | `docs/assets/img/meta_display_projector.jpg` | same article |
 | `docs/assets/img/meta_display_waveguide.jpg` | same article |
 
-## Research diagrams (redrawn)
+## Research illustrations
 
-`docs/assets/anim/idea_*.svg` are original diagrams drawn for this repository, after:
+`docs/assets/img/idea_*.jpg` are original illustrations generated for this repository with Higgsfield, after:
 
-* `idea_eyetap.svg` — Steve Mann's EyeTap principle (Mann, *IEEE Spectrum* 50(2), 2013)
-* `idea_emg.svg` — task and results of Shuster et al. (2021), *Brain and Behavior* 11(12), e2386, [doi:10.1002/brb3.2386](https://doi.org/10.1002/brb3.2386)
-* `idea_posture.svg` — results of Zloteanu & Richardson, *Social Acuity* poster, UCL (accuracy values from the poster's table; A′ lines schematic)
+* `idea_eyetap.jpg` — Steve Mann's EyeTap principle (Mann, *IEEE Spectrum* 50(2), 2013)
+* `idea_emg.jpg` — task and results of Shuster et al. (2021), *Brain and Behavior* 11(12), e2386, [doi:10.1002/brb3.2386](https://doi.org/10.1002/brb3.2386)
+* `idea_posture.jpg` — results of Zloteanu & Richardson, *Social Acuity* poster, UCL (accuracy values from the poster's table; A′ lines schematic)
 
 ## Project photos (supplied by the project owner)
 
