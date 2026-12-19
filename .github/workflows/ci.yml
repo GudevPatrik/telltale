@@ -12,6 +12,6 @@ jobs:
         with: { python-version: "${{ matrix.python }}" }
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
       - run: pip install -e ".[server,dev]"
-      - run: ruff check src tests scripts tools
+      - run: ruff check src tests scripts
       - run: pytest --cov=telltale
       - run: make smoke

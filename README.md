@@ -12,7 +12,7 @@ ourselves decides how much each cue actually matters for <i>this</i> person.
 
 <p>
 <a href="#quick-start"><img src="https://img.shields.io/badge/python-3.10%2B-0d1117?style=flat-square&logo=python&logoColor=f0a500"></a>
-<a href="#the-core-gpt-63-astra"><img src="https://img.shields.io/badge/core-GPT--6.3%20Astra-0d1117?style=flat-square&logo=openai&logoColor=f0a500"></a>
+<a href="#gpt-63-astra"><img src="https://img.shields.io/badge/core-GPT--6.3%20Astra-0d1117?style=flat-square&logo=openai&logoColor=f0a500"></a>
 <a href="docs/DEVICES.md"><img src="https://img.shields.io/badge/devices-14%20profiles-0d1117?style=flat-square&logo=googlecardboard&logoColor=f0a500"></a>
 <a href="ETHICS.md"><img src="https://img.shields.io/badge/consent-enforced%20in%20code-0d1117?style=flat-square&logoColor=3fb950"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0d1117?style=flat-square"></a>

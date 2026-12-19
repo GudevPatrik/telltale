@@ -51,8 +51,6 @@ target-version = "py310"
 select = ["E", "F", "I", "B", "UP", "SIM"]
 ignore = ["B008"]  # typer CLI defaults
 
-[tool.ruff.lint.per-file-ignores]
-"tools/*" = ["E501", "E702", "E401"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

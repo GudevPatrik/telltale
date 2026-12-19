@@ -4,7 +4,7 @@ setup:
 	python -m venv .venv && . .venv/bin/activate && pip install -e ".[server,dev]"
 
 lint:
-	ruff check src tests scripts tools
+	ruff check src tests scripts
 
 test:
 	pytest
