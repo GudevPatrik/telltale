@@ -61,7 +61,7 @@ That's the whole product. Everything below is how we make that number deserve to
 
 </td>
 <td width="45%">
-<img src="docs/assets/img/lens_hud.jpg" width="100%">
+<img src="docs/assets/anim/lens_hud.gif" width="100%">
 <sub><i>Concept: the TELLTALE × Astra 6.3 tile on a waveguide lens.</i></sub>
 </td>
 </tr>
@@ -71,7 +71,7 @@ That's the whole product. Everything below is how we make that number deserve to
 
 ## ◉ The pipeline
 
-<p align="center"><img src="docs/assets/anim/pipeline.svg" width="100%"></p>
+<p align="center"><img src="docs/assets/anim/pipeline.gif" width="100%"></p>
 
 ```mermaid
 flowchart LR
@@ -123,9 +123,9 @@ Astra stays **frozen**. We never fine-tune it and never trust its ratings alone 
 
 ## ◉ What we measure
 
-<p align="center"><img src="docs/assets/anim/signals.svg" width="100%"></p>
+<p align="center"><img src="docs/assets/anim/signals.gif" width="100%"></p>
 
-<p align="center"><img src="docs/assets/anim/face_tracking.svg" width="100%"></p>
+<p align="center"><img src="docs/assets/anim/face_tracking.gif" width="100%"></p>
 
 <details open>
 <summary><b>Face — 14 features</b> · MediaPipe Face Landmarker</summary>
@@ -165,7 +165,7 @@ deviation from *them*. A naturally fidgety person is not "suspicious".
 
 ## ◉ How we train it
 
-<p align="center"><img src="docs/assets/anim/training.svg" width="100%"></p>
+<p align="center"><img src="docs/assets/img/training.jpg" width="100%"></p>
 
 ```
                  ┌──────────── modality tokens ────────────┐

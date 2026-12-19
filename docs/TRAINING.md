@@ -4,7 +4,7 @@
 > **CueFusionNet**, a ~0.9 M-parameter temporal fusion head that learns how much to trust each
 > modality for each person, on top of baseline-normalised features and Astra's ratings.
 
-<p align="center"><img src="assets/anim/training.svg" width="100%"></p>
+<p align="center"><img src="assets/img/training.jpg" width="100%"></p>
 
 ---
 

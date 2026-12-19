@@ -37,11 +37,15 @@ Because of the NonCommercial term, these images may not be used in commercial di
 |---|---|
 | `docs/assets/img/real_diy_oled.jpg` | DIY OLED prototype frame — supplied by project owner; confirm usage rights before publishing |
 | `docs/assets/img/real_hud_bench.jpg` | Display glasses on the test bench — supplied by project owner; confirm usage rights before publishing |
-| `docs/assets/img/lens_hud.jpg` | Base product render supplied by project owner; TELLTALE HUD card composited on the lens (`tools/lens_ui.py`). Confirm the base render's licence before publishing |
 
 ## Generated visuals
 
-`docs/assets/anim/banner.gif` was generated with Higgsfield as a branding banner. All SVG diagrams were drawn by hand for this repository.
+Generated with Higgsfield for this repository (concept visuals, not recordings of real sessions):
+
+* `docs/assets/anim/banner.gif` — branding banner
+* `docs/assets/anim/pipeline.gif`, `signals.gif`, `face_tracking.gif`, `lens_hud.gif` — animated concept diagrams
+* `docs/assets/img/pipeline.jpg`, `signals.jpg`, `training.jpg`, `face_tracking.jpg`, `lens_hud.jpg` — stills of the same
+* the 3D head in `face_tracking` is a generic synthetic model, not a real person All SVG diagrams were drawn by hand for this repository.
 
 ## Research referenced
 

@@ -124,7 +124,7 @@ Run `telltale devices` for the live list from [`devices/registry.py`](../src/tel
 | Audio-only glasses | soft tone only when confidence ≥ `low` and score leaves the baseline band |
 | Phone | full timeline with evidence and transcript, for review **after** the conversation |
 
-<p align="center"><img src="assets/img/lens_hud.jpg" width="80%"></p>
+<p align="center"><img src="assets/anim/lens_hud.gif" width="80%"></p>
 
 ## 6. Adding a device
 
