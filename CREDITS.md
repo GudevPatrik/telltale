@@ -11,8 +11,6 @@ The people shown are **not** TELLTALE participants; the photos illustrate typica
 | `docs/assets/img/real_tripod.jpg` | Vitaly Gariev | [Unsplash](https://unsplash.com/photos/woman-recording-fitness-video-on-phone-with-tripod-cIps9jJaiVg) | [Unsplash License](https://unsplash.com/license) |
 | `docs/assets/img/real_boardgame.jpg` | Derek Lee | [Unsplash](https://unsplash.com/photos/a-group-of-people-playing-a-board-game-IaWFSeYMLek) | [Unsplash License](https://unsplash.com/license) |
 | `docs/assets/img/real_webcam.jpg` | Stephen Okonkwo | [Unsplash](https://unsplash.com/photos/a-webcam-attached-to-a-computer-monitor-9Sf6RuUj5cs) | [Unsplash License](https://unsplash.com/license) |
-| `docs/assets/img/real_visionpro.jpg` | Bram Van Oost | [Unsplash](https://unsplash.com/photos/a-man-in-a-white-shirt-wearing-a-pair-of-virtual-glasses-vpAeVQAnJcU) | [Unsplash License](https://unsplash.com/license) |
-| `docs/assets/img/real_glass.jpg` | Zugaldia | [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Google_Glass_detail.jpg) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) — resized |
 
 ## Teardown photos (iFixit)
 

@@ -5,7 +5,7 @@ TELLTALE treats every wearable as the same thing: a timestamped stream of video,
 
 <p align="center">
   <img src="assets/img/real_diy_oled.jpg" width="49%">
-  <img src="assets/img/real_glass.jpg" width="49%">
+  <img src="assets/img/real_hud_bench.jpg" width="49%">
 </p>
 
 ## 1. Topology

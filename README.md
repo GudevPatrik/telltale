@@ -251,10 +251,6 @@ Three paradigms × 8 answers: **autobiographical** (real vs invented holiday),
 <td width="50%"><img src="docs/assets/img/real_diy_oled.jpg"><br><sub><b>Prototype 0</b> — DIY frame: micro OLED on the lens, camera module and flex cable hot-glued to the hinge. Where the HUD layout was first tested.</sub></td>
 <td width="50%"><img src="docs/assets/img/real_hud_bench.jpg"><br><sub><b>Bench testing</b> — waveguide display glasses on the desk, cable spaghetti included, while tuning latency.</sub></td>
 </tr>
-<tr>
-<td width="50%"><img src="docs/assets/img/real_glass.jpg"><br><sub><b>Google Glass</b> — the original. EE2 runs Android, so the client side-loads directly. <i>Photo: Zugaldia, CC BY 2.0.</i></sub></td>
-<td width="50%"><img src="docs/assets/img/real_visionpro.jpg"><br><sub><b>Apple Vision Pro</b> — planned lab / interview-room mode via enterprise camera access. <i>Photo: Bram Van Oost / Unsplash.</i></sub></td>
-</tr>
 </table>
 
 ### Inside Meta's glasses
