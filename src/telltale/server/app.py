@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import asyncio
 import base64
+import time
 import uuid
 from dataclasses import asdict
 
@@ -100,7 +101,10 @@ async def stream(ws: WebSocket, sid: str):
         while True:
             msg = await ws.receive_json()
             if msg["kind"] == "ping":
-                await ws.send_json({"kind": "pong", "t1": msg["t"], "t2": msg["t"]})
+                # host receive / reply times, so the client can estimate its clock offset
+                t_host = time.monotonic()
+                t0 = msg.get("t0", msg["t"])
+                await ws.send_json({"kind": "pong", "t0": t0, "t1": t_host, "t2": t_host})
                 continue
             raw = base64.b64decode(msg["data"])
             if msg["kind"] == "video":
