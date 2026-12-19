@@ -10,3 +10,11 @@ checkpoints/
 .ruff_cache/
 .coverage
 docs/assets/vid/
+edge/target/
+sdk/ts/node_modules/
+sdk/ts/dist/
+sdk/ts/dist-test/
+clients/android/.gradle/
+clients/android/build/
+clients/android/app/build/
+clients/ios/.build/

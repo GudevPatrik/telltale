@@ -367,6 +367,30 @@ Calibrating baseline, ask neutral questions for ~60 s...
 
 <br>
 
+## Native clients and edge core
+
+Python runs the models. Everything that has to live on a phone, on the glasses or in a browser is native.
+
+| Folder | Language | Role |
+|---|---|---|
+| [`edge/`](edge) | Rust | Clock sync, A/V window aligner, per-person baseline and fast prosody for on-device use. 7 unit tests, clippy-clean. |
+| [`clients/android/`](clients/android) | Kotlin | Companion app: glasses or phone camera to server over WebSocket, consent gate, Compose HUD tile. |
+| [`clients/ios/`](clients/ios) | Swift | `TelltaleKit` package: async client, `AsyncStream` of reports, SwiftUI HUD card for iPhone and Vision Pro. |
+| [`sdk/ts/`](sdk/ts) | TypeScript | Web SDK: typed client, live session, episode detection and summaries for the review screen. 6 tests. |
+
+The same clock-sync algorithm runs in Python, Rust, Kotlin and Swift, so every hop (glasses, phone, host) agrees on time to within a frame.
+
+```mermaid
+flowchart LR
+    G[Glasses SDK] --> K[Kotlin / Swift client]
+    K -->|WebSocket| S[Python server]
+    E[Rust edge core] -.->|optional on-device<br/>windows + prosody| K
+    S -->|CueReport| K
+    S -->|CueReport| W[TypeScript web review]
+```
+
+<br>
+
 ## Repository map
 
 ```
@@ -385,6 +409,10 @@ telltale/
 │   └── cli.py          `telltale` command
 ├── configs/            runtime, training, dataset registry
 ├── docs/               TRAINING · DATA_COLLECTION · DEVICES · CONSENT_FORM · ANNOTATION_GUIDE
+├── edge/               Rust: clock sync, window aligner, baseline, prosody
+├── clients/android/    Kotlin companion app
+├── clients/ios/        Swift package TelltaleKit
+├── sdk/ts/             TypeScript SDK for web review
 ├── scripts/            card generation, synthetic smoke data
 └── tests/
 ```
