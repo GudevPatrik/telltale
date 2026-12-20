@@ -2,12 +2,12 @@
 
 <img src="docs/assets/anim/banner.gif" width="100%" alt="TELLTALE">
 
-<h3>See what the face, the voice and the hands say before the words do.</h3>
+<h3>Follow changes in facial expression, voice and gesture as a conversation unfolds.</h3>
 
 <p>
-<b>TELLTALE</b> is an open research stack that turns smart glasses into a multimodal<br>
-behaviour analyser. <b>OpenAI GPT-6.3 Astra</b> watches and listens; a small model we train<br>
-ourselves decides how much each cue actually matters for <i>this</i> person.
+<b>TELLTALE</b> analyses live audio and video from a webcam or a smart-glasses stream.<br>
+It learns each speaker’s baseline, then tracks changes in four-second windows.<br>
+<b>CueFusionNet</b> combines those measurements with ratings from the Astra integration.
 </p>
 
 <p>
@@ -16,7 +16,7 @@ ourselves decides how much each cue actually matters for <i>this</i> person.
 <a href="docs/DEVICES.md"><img src="https://img.shields.io/badge/devices-14%20profiles-0d1117?style=flat-square&logo=googlecardboard&logoColor=f0a500"></a>
 <a href="ETHICS.md"><img src="https://img.shields.io/badge/consent-enforced%20in%20code-0d1117?style=flat-square&logoColor=3fb950"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-0d1117?style=flat-square"></a>
-<img src="https://img.shields.io/badge/status-alpha%20·%20collecting%20data-0d1117?style=flat-square">
+<img src="https://img.shields.io/badge/status-active%20development-0d1117?style=flat-square">
 </p>
 
 <sub>
@@ -49,18 +49,20 @@ ourselves decides how much each cue actually matters for <i>this</i> person.
 <tr>
 <td width="55%">
 
-You are wearing glasses. Someone is answering your question.
+Start with a minute of neutral questions. TELLTALE uses the speaker’s usual pace,
+expressions and gestures as a reference for the rest of the conversation.
 
-In the corner of your lens, three thin bars move (**face**, **voice**, **gesture**)
-next to a single number with a band around it. If the band is too wide, nothing is shown at all.
+The heads-up display (HUD) groups changes into three bars for **face**, **voice** and
+**gesture**. A band around the score shows uncertainty. The display hides readings
+when confidence falls below the threshold.
 
-After the conversation, your phone shows the full timeline: what changed, when, and
-the evidence (*"2.1 s lip press · 0.8 s longer pause than baseline · hand to neck"*).
+The timeline lets you review the observations behind a change, such as a **2.1 s lip press**,
+a **pause 0.8 s longer than usual** or a **hand moving to the neck**.
 
 </td>
 <td width="45%">
 <img src="docs/assets/anim/lens_hud.gif" width="100%">
-<sub><i>Concept: the TELLTALE × Astra 6.3 tile on a waveguide lens.</i></sub>
+<sub><i>Waveguide HUD with three signal bars and a confidence band.</i></sub>
 </td>
 </tr>
 </table>
@@ -91,10 +93,10 @@ flowchart LR
 
 ## GPT-6.3 Astra
 
-OpenAI released **GPT-6.3 Astra** on 11 December 2026. It is the first Astra-family model that
-natively processes **audio and video**, not just text and stills. This is what makes TELLTALE
-possible on glasses. One model call per 4-second window sees the micro-expression, hears the
-pitch break, and reads the transcript *together*.
+The Astra client sends up to **eight frames**, **four seconds of audio** and the speaker’s
+baseline in one request. It checks the response against a JSON schema so the timeline
+can pair a change in pitch with a facial movement and the words spoken at that moment.
+The default configuration selects `gpt-6.3-astra` and requires API access to that model.
 
 | What Astra does in TELLTALE | What it is **not** allowed to do |
 |---|---|
@@ -177,9 +179,9 @@ deviation from *them*. A naturally fidgety person is not "suspicious".
 |---|---|
 | **Model** | `CueFusionNet`, ~0.9 M params, see [`fusion/model.py`](src/telltale/fusion/model.py) |
 | **Pre-train** | Real-Life Trial · MU3D · Bag-of-Lies · Box of Lies · DOLOS |
-| **Fine-tune** | `telltale_home_v1`, our own glasses-POV recordings, 120 people × 24 answers |
+| **Fine-tune** | `telltale_home_v1`, glasses-POV recording protocol for 120 participants × 24 answers |
 | **Labels** | from the instruction card the participant drew, never from someone's guess |
-| **Split** | subject-grouped 5-fold + **leave-one-dataset-out** (the number we report) |
+| **Split** | subject-grouped 5-fold + **leave-one-dataset-out** for cross-dataset evaluation |
 | **Calibration** | temperature scaling + MC-dropout band; `insufficient` → hidden |
 | **Metrics** | AUC · balanced acc · **A′ / B″** (signal-detection, comparable to human studies) · ECE · per-group FPR gap |
 
@@ -194,9 +196,9 @@ Full walkthrough: **[docs/TRAINING.md](docs/TRAINING.md)**
 
 ## Data collection
 
-We don't record in a lab. Glasses get worn at kitchen tables, on sofas and in cafés, so
-that's where the data comes from: friends, family and volunteers at home, with cheap gear.
-
+The recording protocol covers everyday conversations at kitchen tables, on sofas and
+in cafés. Friends, family members and other volunteers answer questions while the
+interviewer records from the glasses’ point of view.
 
 ### Protocol in one picture
 
@@ -240,9 +242,8 @@ Steve Mann's **EyeTap** puts a two-sided mirror in front of the eye: one side fe
 camera *exactly* what the wearer sees, the other projects the display back along the same
 line of sight.
 
-**What we took:** the glasses camera is the interviewer's own viewpoint, so features are
-computed from the angle a real conversation happens at, not a lab's frontal camera. It's also
-why the HUD tile sits *in* the line of sight instead of in a corner of the phone.
+**Camera placement.** The glasses capture the conversation from the interviewer’s viewpoint.
+The HUD keeps the readings in view while the interviewer looks at the speaker.
 
 </td>
 </tr>
@@ -257,10 +258,9 @@ Tel Aviv University recorded facial EMG while pairs played a **sender / receiver
 the **zygomaticus major** (cheek) and **corrugator** (brow) did far better, and people split
 into "cheek liars" and "brow liars".
 
-**What we took:** our two strongest face features are AU12 (zygomaticus) and AU4 (corrugator)
-proxies, measured from a camera instead of electrodes. The "people lie with different muscles" finding is
-exactly why we baseline **per person**. And our home "two truths and a lie" rounds are a
-looser version of their sender/receiver protocol.
+**Facial features.** TELLTALE tracks AU12 (zygomaticus) and AU4 (corrugator)
+proxies, measured from a camera instead of electrodes. Individual differences in muscle activity motivate a separate baseline for each speaker.
+The home interview rounds adapt the sender/receiver task to everyday conversation.
 
 </td>
 </tr>
@@ -275,7 +275,8 @@ in an **open** or **closed** posture. Open-posture observers were more accurate 
 (77.5 % vs 66.3 %), lies stayed near chance, and the effect held up in **signal-detection**
 analysis (A′), not just raw accuracy.
 
-**What we took:**
+**Evaluation.**
+
 * we report **A′ and B″**, not only accuracy, because a "lie-biased" model can look accurate
 * posture openness is logged for **both** people as a confound
 * ~54 % human accuracy (Bond & DePaulo) is the floor we must beat **across** datasets
@@ -284,7 +285,7 @@ analysis (A′), not just raw accuracy.
 </tr>
 </table>
 
-<sub>Illustrations made for TELLTALE after the original works; numbers are the authors' reported results. Full references are in <a href="CREDITS.md">CREDITS.md</a>.</sub>
+<sub>The figures above describe the cited studies. For TELLTALE’s evaluation protocol, see the model card. Research references are in <a href="CREDITS.md">CREDITS.md</a>.</sub>
 
 <br>
 
@@ -292,43 +293,42 @@ analysis (A′), not just raw accuracy.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/img/real_diy_oled.jpg"><br><sub><b>Prototype 0.</b> DIY frame: micro OLED on the lens, camera module and flex cable hot-glued to the hinge. Where the HUD layout was first tested.</sub></td>
-<td width="50%"><img src="docs/assets/img/real_hud_bench.jpg"><br><sub><b>Bench testing.</b> Waveguide display glasses on the desk, cable spaghetti included, while tuning latency.</sub></td>
+<td width="50%"><img src="docs/assets/img/real_diy_oled.jpg"><br><sub><b>OLED frame.</b> The micro OLED sits in front of the lens. The camera and flex cable run along the hinge, leaving the centre of the frame clear for the HUD.</sub></td>
+<td width="50%"><img src="docs/assets/img/real_hud_bench.jpg"><br><sub><b>Display latency.</b> A wired waveguide setup for measuring the delay between a new reading and its appearance on the lens.</sub></td>
 </tr>
 </table>
 
 ### Inside Meta's glasses
 
-We port TELLTALE to Meta hardware first: Ray-Ban Meta and Oakley Meta for audio-only cues,
-and Meta Ray-Ban Display for the HUD tile. Before writing a line of the adapter we studied how
-the frames are built: where the camera, mic array and SoC sit, how much battery headroom there is
-for continuous streaming, and where the display's light engine lives.
+The Ray-Ban Meta and Oakley Meta profiles use audio feedback. The Meta Ray-Ban
+Display profile adds a visual channel in the right lens. Camera placement determines
+the field of view, while battery capacity limits continuous streaming.
 
 <table>
 <tr>
-<td width="50%"><img src="docs/assets/img/meta_oakley_teardown.jpg"><br><sub><b>Oakley Meta HSTN, fully apart.</b> Camera, five-mic array, speakers and battery all live in the arms, so the small cell sets the streaming budget.</sub></td>
-<td width="50%"><img src="docs/assets/img/meta_oakley_boards.jpg"><br><sub><b>The boards.</b> Qualcomm AR1 Gen 1, the same platform as Ray-Ban Meta, so one adapter covers both.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_oakley_teardown.jpg"><br><sub><b>Oakley Meta HSTN.</b> The arms house the camera, microphone array, speakers and battery.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_oakley_boards.jpg"><br><sub><b>Processing boards.</b> Oakley Meta HSTN and Ray-Ban Meta share the Qualcomm AR1 Gen 1 platform.</sub></td>
 </tr>
 <tr>
-<td width="50%"><img src="docs/assets/img/meta_display_teardown.jpg"><br><sub><b>Meta Ray-Ban Display, disassembled.</b> The target for the HUD tile: a 600×600 monocular display in the right lens.</sub></td>
-<td width="50%"><img src="docs/assets/img/meta_display_projector.jpg"><br><sub><b>The light engine:</b> lens, homogenizer and LCoS panel. Brightness and refresh limits here decide how small and simple our tile has to be.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_display_teardown.jpg"><br><sub><b>Meta Ray-Ban Display.</b> The right lens houses a 600 × 600 monocular display.</sub></td>
+<td width="50%"><img src="docs/assets/img/meta_display_projector.jpg"><br><sub><b>Light engine.</b> The lens, homogeniser and LCoS panel shape the image that enters the waveguide.</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/assets/img/meta_display_waveguide.jpg"><br><sub><b>Geometric waveguide</b> separated from the outer lenses. This is why the tile is invisible to the person you're talking to.</sub></td>
+<td colspan="2"><img src="docs/assets/img/meta_display_waveguide.jpg"><br><sub><b>Geometric waveguide.</b> The optical layer directs the HUD image towards the wearer’s eye.</sub></td>
 </tr>
 </table>
 
-<sub>Teardown photos © iFixit, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, see <a href="CREDITS.md">CREDITS.md</a>.</sub>
+The table lists hardware capabilities. Live capture uses a webcam or a phone stream. Vendor profiles describe the integration path for each device.
 
 | | Device | Cam | Mic | HUD | Status |
 |:-:|---|:-:|:-:|:-:|---|
 |  | Any UVC webcam · phone WebRTC bridge | ✓ | ✓ | phone | **supported** |
-|  | **Android XR** glasses (Google · Samsung & partners) | ✓ | ✓ | ✓ | experimental |
-|  | **Ray-Ban Meta / Oakley Meta** | ✓ | ✓ | audio | experimental |
-|  | Vuzix M400 / M4000 · XREAL One Pro + Eye · Brilliant Labs Frame | ✓ | ✓ | ✓ | experimental |
+|  | **Android XR** glasses (Google · Samsung & partners) | ✓ | ✓ | ✓ | via stream bridge |
+|  | **Ray-Ban Meta / Oakley Meta** | ✓ | ✓ | audio | via stream bridge |
+|  | Vuzix M400 / M4000 · XREAL One Pro + Eye · Brilliant Labs Frame | ✓ | ✓ | ✓ | via stream bridge |
 |  | Google Glass Enterprise Edition 2 | ✓ | ✓ | ✓ | legacy |
-|  | Meta Ray-Ban Display · Apple Vision Pro · Snap Spectacles · Rokid · RealWear | ✓ | ✓ | ✓ | planned |
-|  | Even Realities G1 / G2 (no camera → voice-only mode) | - | ✓ | ✓ | planned |
+|  | Meta Ray-Ban Display · Apple Vision Pro · Snap Spectacles · Rokid · RealWear | ✓ | ✓ | ✓ | on the roadmap |
+|  | Even Realities G1 / G2 (no camera → voice-only mode) | - | ✓ | ✓ | on the roadmap |
 
 **How sync works:** glasses → phone over the vendor SDK → WebRTC to the host. The host runs an
 NTP-style 4-timestamp clock exchange every 10 s, restamps every packet, and only releases a
@@ -341,11 +341,15 @@ Details, latency budget and how to add a device: **[docs/DEVICES.md](docs/DEVICE
 
 ## Quick start
 
+For live scoring, set `fusion.checkpoint` in `configs/default.yaml` to your trained weights
+(default `checkpoints/fusion.pt`). For glasses, replace the URL below with your phone’s stream address.
+
 ```bash
-git clone https://github.com/<you>/telltale && cd telltale
+git clone https://github.com/GudevPatrik/telltale && cd telltale
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[server,dev]"
 cp .env.example .env            # add OPENAI_API_KEY
+# Export OPENAI_API_KEY in your shell before starting live analysis.
 
 telltale devices                                     # what's supported
 telltale live --device webcam --subject alex         # asks for consent, 60 s baseline, then live
@@ -354,7 +358,7 @@ telltale serve                                       # API + WebSocket for the p
 ```
 
 <details>
-<summary>Sample live output</summary>
+<summary>Reading the live session log</summary>
 
 ```
 Calibrating baseline, ask neutral questions for ~60 s...
@@ -413,7 +417,7 @@ telltale/
 ├── clients/android/    Kotlin companion app
 ├── clients/ios/        Swift package TelltaleKit
 ├── sdk/ts/             TypeScript SDK for web review
-├── scripts/            card generation, synthetic smoke data
+├── scripts/            card generation, synthetic data for pipeline checks
 └── tests/
 ```
 
@@ -421,10 +425,10 @@ telltale/
 
 ## Roadmap
 
-Self-training for public speaking · negotiation role-play review · a drop-in behaviour-coding
-toolkit for psychology labs · interviewer training for journalists · a party-game mode ·
-consented video-call practice · accessibility (describing expressions and tone for blind or
-autistic users, with no deception scoring at all).
+We’re expanding TELLTALE into public speaking practice, negotiation role-play,
+interview training for journalists and video-call review with consent. Other priorities
+include behaviour coding for psychology labs, a party game and an accessibility mode
+that describes expressions and tone for blind or autistic users without scoring deception.
 
 **[ROADMAP.md](ROADMAP.md)**
 
@@ -433,11 +437,11 @@ autistic users, with no deception scoring at all).
 ## Limitations
 
 * Behavioural deception cues are **weak**. The best published systems overfit to their
-  datasets; we report leave-one-dataset-out results for that reason.
+  datasets; our evaluation holds out one entire dataset at a time.
 * Anxiety, cognitive load, neurodivergence and culture produce the same cues as lying.
 * Glasses lose the face on every head turn; voice-only windows are less reliable.
-* Results are **not published yet**. We won't post numbers until `telltale_home_v1` closes and
-  the subject-grouped evaluation is done. See [MODEL_CARD.md](MODEL_CARD.md).
+* The [model card](MODEL_CARD.md) tracks evaluation on `telltale_home_v1`. The protocol
+  keeps each participant in a single fold. No accuracy figures are available for this dataset.
 * Blocked in code: hiring, education, policing, border control. Covert use is not supported.
 
 <br>
@@ -446,6 +450,8 @@ autistic users, with no deception scoring at all).
 
 **[Training](docs/TRAINING.md)** · **[Devices](docs/DEVICES.md)** · **[Protocol](docs/DATA_COLLECTION.md)** · **[Ethics](ETHICS.md)** · **[Model card](MODEL_CARD.md)** · **[Contributing](CONTRIBUTING.md)**
 
-<sub>Apache-2.0 · built on OpenAI GPT-6.3 Astra · not affiliated with OpenAI, Google, Meta, Apple or any device vendor</sub>
+<sub>Teardown photos © iFixit, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, see <a href="CREDITS.md">CREDITS.md</a>.</sub>
+
+<sub>Apache-2.0 · Astra API integration · not affiliated with OpenAI, Google, Meta, Apple or any device vendor</sub>
 
 </div>
