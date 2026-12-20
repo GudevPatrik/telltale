@@ -450,8 +450,6 @@ that describes expressions and tone for blind or autistic users without scoring 
 
 **[Training](docs/TRAINING.md)** · **[Devices](docs/DEVICES.md)** · **[Protocol](docs/DATA_COLLECTION.md)** · **[Ethics](ETHICS.md)** · **[Model card](MODEL_CARD.md)** · **[Contributing](CONTRIBUTING.md)**
 
-<sub>Teardown photos © iFixit, licensed <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>, see <a href="CREDITS.md">CREDITS.md</a>.</sub>
-
-<sub>Apache-2.0 · Astra API integration · not affiliated with OpenAI, Google, Meta, Apple or any device vendor</sub>
+<sub>Apache-2.0 · Astra API integration</sub>
 
 </div>
