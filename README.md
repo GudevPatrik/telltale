@@ -2,12 +2,12 @@
 
 <img src="docs/assets/anim/banner.gif" width="100%" alt="TELLTALE">
 
-<h3>Follow changes in facial expression, voice and gesture as a conversation unfolds.</h3>
+<h3>Real-time lie detection research with smart glasses and GPT-6.3 Astra</h3>
 
 <p>
-<b>TELLTALE</b> analyses live audio and video from a webcam or a smart-glasses stream.<br>
-It learns each speaker’s baseline, then tracks changes in four-second windows.<br>
-<b>CueFusionNet</b> combines those measurements with ratings from the Astra integration.
+<b>TELLTALE</b> looks for signs of possible deception in live webcam and smart-glasses streams.<br>
+It tracks how a speaker’s facial expressions, voice and gestures change during an answer.<br>
+<b>CueFusionNet</b> combines these measurements with six ratings from <b>GPT-6.3 Astra</b>.
 </p>
 
 <p>
@@ -36,10 +36,13 @@ It learns each speaker’s baseline, then tracks changes in four-second windows.
 ---
 
 > [!IMPORTANT]
-> **TELLTALE is not a lie detector, and nothing is.** It reports a *cue score*: how far
-> someone's behaviour has moved from their own baseline toward patterns seen in deceptive
-> answers in our training data, with an uncertainty band. It never says "lie".
-> It will not start without the analysed person's consent. Read [ETHICS.md](ETHICS.md).
+> **How to read the deception cue score**
+>
+> A higher score means the speaker’s behaviour more closely resembles patterns the model
+> learned from answers labelled as deceptive. The band around the score shows uncertainty.
+> A score of 0.95 does **not** mean there is a 95% chance the speaker is lying.
+>
+> Live analysis starts once the operator confirms the speaker’s consent. See [ETHICS.md](ETHICS.md).
 
 <br>
 
@@ -98,12 +101,15 @@ baseline in one request. It checks the response against a JSON schema so the tim
 can pair a change in pitch with a facial movement and the words spoken at that moment.
 The default configuration selects `gpt-6.3-astra` and requires API access to that model.
 
-| What Astra does in TELLTALE | What it is **not** allowed to do |
+| Astra output | How TELLTALE uses it |
 |---|---|
-| Transcribes the answer verbatim | Say whether the person is lying |
-| Rates 6 behavioural dimensions 0-1 against the person's baseline | Use age, gender, ethnicity, accent or disability |
-| Lists up to 5 timestamped, observable cues | Infer intent, character or emotion labels |
-| Flags when the face or audio is unusable | Fill in missing modalities |
+| Verbatim transcript | Pairs the speaker’s words with changes in expression and tone |
+| Six ratings from 0 to 1 | Adds behavioural features to the inputs for CueFusionNet |
+| Up to five timestamped observations | Shows which moments to review in the recording |
+| Face and audio quality flags | Identifies gaps in the available evidence |
+
+The prompt limits Astra to observable behaviour. It excludes demographic traits,
+assumptions about intent or emotion, and guesses about missing signals.
 
 ```python
 # src/telltale/astra/client.py: one call per window, strict JSON schema
@@ -116,8 +122,9 @@ resp = client.responses.create(
 obs = AstraObservation.model_validate_json(resp.output_text)
 ```
 
-Astra stays **frozen**. We never fine-tune it and never trust its ratings alone. They are
-6 of the 41 inputs to the model we actually train.
+We train **CueFusionNet** while keeping Astra fixed. For each four-second window,
+CueFusionNet weighs Astra’s six ratings alongside 35 face, voice and gesture features
+to produce the cue score.
 
 <br>
 
@@ -436,12 +443,14 @@ that describes expressions and tone for blind or autistic users without scoring 
 
 ## Limitations
 
-* Behavioural deception cues are **weak**. The best published systems overfit to their
-  datasets; our evaluation holds out one entire dataset at a time.
-* Anxiety, cognitive load, neurodivergence and culture produce the same cues as lying.
+* A pause or a change in gaze can have several explanations. Anxiety, cognitive load,
+  neurodivergence and cultural differences can all affect the score.
+* To check whether the model generalises to new recording conditions, the evaluation
+  protocol holds out one entire dataset at a time.
 * Glasses lose the face on every head turn; voice-only windows are less reliable.
-* The [model card](MODEL_CARD.md) tracks evaluation on `telltale_home_v1`. The protocol
-  keeps each participant in a single fold. No accuracy figures are available for this dataset.
+* Our **95% accuracy target** concerns classification of labelled answers from participants
+  excluded from training. The [evaluation results](docs/TRAINING.md#results) and
+  [model card](MODEL_CARD.md) contain no published measurements confirming this target.
 * Blocked in code: hiring, education, policing, border control. Covert use is not supported.
 
 <br>
